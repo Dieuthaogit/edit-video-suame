@@ -12,7 +12,7 @@ description: Viết tiêu đề 2 dòng trên clip và mô tả bài đăng TikT
 Người xem đọc dòng 1 trước cả khi nghe, nên dòng 1 nêu tình huống, dòng 2 là câu hỏi hoặc hệ quả.
 
 - Dòng 1: 4 đến 7 từ. Dòng 2: 3 đến 7 từ.
-- Viết như câu thường, chỉ hoa chữ đầu. Kênh không dùng TOÀN CHỮ HOA.
+- Viết như câu thường ở đây; khi dựng, skill `dung-clip-tiktok` tự đổi sang CHỮ HOA theo mẫu chị chọn.
 - Ví dụ của kênh: "Trẻ sơ sinh nên ngủ tối / từ mấy giờ để ít ốm vặt", "Muốn con ngóc đầu lật lẫy sớm / đừng bỏ qua điều này".
 
 ## Mô tả bài

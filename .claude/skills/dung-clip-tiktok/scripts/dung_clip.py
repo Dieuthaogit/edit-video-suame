@@ -12,7 +12,7 @@ FPS = 25
 ap = argparse.ArgumentParser()
 ap.add_argument("cau_hinh"); ap.add_argument("--video", required=True); ap.add_argument("--loi", required=True, nargs="+")
 ap.add_argument("--font", required=True); ap.add_argument("--ra", required=True)
-ap.add_argument("--kieu", choices=KIEU, default="kenh"); ap.add_argument("--hong", default="E561AC")
+ap.add_argument("--kieu", choices=KIEU, default="mau-1"); ap.add_argument("--hong", default="E561AC")
 ap.add_argument("--nang", type=int, help="px day hinh len; tang khi phu de che mieng, giam khi mat dau")
 a = ap.parse_args()
 K = json.load(open(a.cau_hinh, encoding="utf-8")); S = KIEU[a.kieu]
@@ -110,11 +110,11 @@ ScaledBorderAndShadow: yes
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: Cap,ClipSans,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,6,0,2,60,60,745,1
 Style: T1,ClipSans,92,&H00DB901E,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,40,40,0,1
-Style: T2,ClipSansIt,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,VIEN,0,5,40,40,0,1
+Style: T2,ClipSansIt,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,VIEN,5,40,40,0,1
 Style: E,ClipSans,54,&H00FFFFFF,&H00FFFFFF,&H00602040,&H00000000,0,0,0,0,100,100,0,0,1,2,0,5,40,40,0,1
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
-""".replace("VIEN", "0" if a.kieu == "kenh" else "3") + "\n".join(ev) + "\n"
+""".replace("VIEN", "0,0" if a.kieu == "kenh" else "3,2") + "\n".join(ev) + "\n"
 
 with tempfile.TemporaryDirectory() as tam:
     open(os.path.join(tam, "c.ass"), "w", encoding="utf-8").write(ass)

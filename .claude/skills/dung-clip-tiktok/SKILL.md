@@ -29,18 +29,18 @@ description: Dựng clip dọc 1080x1920 cho TikTok từ video live và danh sá
    Thư mục font chứa `ClipSans.ttf` và `ClipSansIt.ttf` (Montserrat đậm và đậm nghiêng, đặt lại tên). Chị chưa cho biết tên font gốc của kênh; có rồi thì thay 2 tệp này.
 5. **Tự kiểm tra** trước khi gửi: xem 4 khung hình (đầu, giữa, chỗ nối, cuối) xem chữ có tràn không, phụ đề có che miệng không (che thì tăng `--nang`, mất đỉnh đầu thì giảm); chép lời lại clip và so với phụ đề; độ dài 40 đến 70 giây; dưới 25 MB.
 
-## Kiểu của kênh
+## Kiểu chữ
 
-Đo từ video người làm trên kênh, khung 1080x1920:
+Mặc định là `mau-1`, mẫu của clip đăng ngày 29/12/2026, chị đã chọn giữ. Khung 1080x1920:
 
-| Phần | Kiểu |
-|---|---|
-| Phụ đề | 2 đến 3 từ, trắng viền đen, từ đang nói xanh, tâm ở y ≈ 1130 |
-| Dòng 1 | xanh #1E90DB viền trắng, viết như câu thường, tâm y ≈ 1440 |
-| Dòng 2 | trắng, nghiêng, nhỏ hơn dòng 1, tâm y ≈ 1540 |
-| Nền hồng | trong suốt ở y ≈ 1230, đậm hẳn từ y ≈ 1500, màu #E561AC (vài video tháng 9 dùng #F57BC8) |
+| Phần | `mau-1` (mặc định) | `kenh` (video cũ của kênh) |
+|---|---|---|
+| Phụ đề | 2 đến 3 từ, trắng viền đen, từ đang nói xanh, tâm y ≈ 1130 | như bên |
+| Dòng 1 | CHỮ HOA, xanh #1E90DB viền trắng, tâm y ≈ 1280 | viết thường, tâm y ≈ 1440 |
+| Dòng 2 | CHỮ HOA, trắng nghiêng viền đen, tâm y ≈ 1400 | viết thường, không viền, nhỏ hơn, tâm y ≈ 1540 |
+| Nền hồng #E561AC | bắt đầu y ≈ 1120, đậm hẳn y ≈ 1450 | bắt đầu y ≈ 1230, đậm hẳn y ≈ 1500 |
 
-Đổi màu nền bằng `--hong F57BC8`. `--kieu mau-1` dựng theo mẫu của clip thử đầu tiên (chữ hoa, tiêu đề cao hơn) khi cần sửa lại clip cũ.
+Script tự đổi sang chữ hoa, nên trong `clip.json` cứ viết như câu thường. Chỉ dùng `--kieu kenh` khi chị yêu cầu. Đổi màu nền bằng `--hong F57BC8`.
 
 **Nhạc nền:** phần lớn video của kênh có nhạc "Mindful force" chọn trong TikTok. Skill không ghép nhạc vào tệp vì vấn đề bản quyền; muốn có nhạc thì chị chọn trong TikTok khi đăng.
 
