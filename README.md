@@ -11,4 +11,6 @@ Quy trình biến livestream tư vấn sữa mẹ thành clip TikTok khoảng 1 
 | 5 | [`dang-clip-tiktok`](.claude/skills/dang-clip-tiktok/SKILL.md) | Đăng clip đã được duyệt |
 | 6 | [`xem-hieu-qua-tiktok`](.claude/skills/xem-hieu-qua-tiktok/SKILL.md) | 3 ngày một lần: top 3 và bài học |
 
+Muốn chạy liền cả 6 bước trong một lượt thì dùng agent [`chay-clip-tiktok`](.claude/agents/chay-clip-tiktok.md): nhắn "chạy một lượt clip TikTok". Agent chỉ được cấp công cụ đọc, nên không ghi Sheet, không gửi, không đăng. Agent trả về một báo cáo: khẩn, việc cần xử lý, tóm tắt, dòng chờ duyệt, cần hỏi.
+
 Repo này công khai: không đưa video gốc, lời thoại, tên hay chuyện của các mẹ lên đây.

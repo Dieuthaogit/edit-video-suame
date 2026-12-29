@@ -24,6 +24,7 @@ Lời thoại Google Drive tạo sẵn đủ để đọc lướt chọn chủ �
    ```
    `--goi-y` là các từ chuyên môn dự kiến có trong buổi. Thêm `--tu 390 --den 465` để chép kỹ lại riêng một đoạn sắp cắt.
 4. **Soát từ hay sai.** Máy thường nghe nhầm: ọc trớ, sơ sinh, ti mẹ, bú mẹ (thành "bố mẹ"), giấc ngủ REM, melatonin, oxytocin. Máy cũng hay tự thêm câu chào như "hẹn gặp lại các bạn trong những video tiếp theo" ở chỗ im lặng; script đã bỏ phần lớn, thấy sót thì xóa. Chỗ nghe không chắc thì ghi lại cho chị nghe, không tự đoán.
+5. **Cất lời thoại.** Script ghi thêm bản chữ gọn `buoi.txt`. Chép tệp này vào `/mnt/project-files/loi-thoai/` và thêm một dòng vào `muc-luc.txt` ở đó, để agent `chay-clip-tiktok` tìm được.
 
 ## Riêng tư
 
