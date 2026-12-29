@@ -44,6 +44,8 @@ with ThreadPoolExecutor(a.luong) as p:
     ra = [x for r in p.map(chep, range(len(moc) - 1)) for x in r]
 with open(a.ra, "w", encoding="utf-8") as f:
     json.dump(ra, f, ensure_ascii=False)
+with open(a.ra.removesuffix(".json") + ".txt", "w", encoding="utf-8") as f:  # ban gon de doc, khong co moc tung tu
+    f.writelines(f"[{x['s']:.1f}-{x['e']:.1f}] {x['t']}\n" for x in ra)
 print(f"{len(ra)} cau, {a.tu:.0f}-{den:.0f} giay")
 for x, y in zip(ra, ra[1:]):
     if y["s"] - x["e"] > 30: print(f"Khoang trong: {x['e']:.0f}-{y['s']:.0f} giay")
