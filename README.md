@@ -13,4 +13,6 @@ Quy trình biến livestream tư vấn sữa mẹ thành clip TikTok khoảng 1 
 
 Muốn chạy liền cả 6 bước trong một lượt thì dùng agent [`chay-clip-tiktok`](.claude/agents/chay-clip-tiktok.md): nhắn "chạy một lượt clip TikTok". Agent chỉ được cấp công cụ đọc, nên không ghi Sheet, không gửi, không đăng. Agent trả về một báo cáo: khẩn, việc cần xử lý, tóm tắt, dòng chờ duyệt, cần hỏi.
 
+Ngoài 6 bước trên, skill [`ve-quy-trinh`](.claude/skills/ve-quy-trinh/SKILL.md) vẽ và cập nhật sơ đồ quy trình thành artifact có link cố định: nhắn "cập nhật quy trình".
+
 Repo này công khai: không đưa video gốc, lời thoại, tên hay chuyện của các mẹ lên đây.

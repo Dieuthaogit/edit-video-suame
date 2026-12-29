@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quy trình: TÊN NGẮN</title>
+<meta name="claude:search" content="Sơ đồ quy trình TÊN: các bước nối bằng mũi tên từ trên xuống, tô màu theo ai làm và nơi lưu, kèm lịch chạy và lịch sử cập nhật. Tên khác: flowchart, workflow, sơ đồ các bước.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#3b3b3a;font:16px/1.45 Nunito,"Segoe UI",sans-serif}
+main{max-width:800px;margin:auto;padding:28px 16px 48px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+h2{font-size:18px;margin:36px 0 8px}
+p{margin:0;color:#5c5b57}
+#chu-thich{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 24px;color:#5c5b57}
+#chu-thich span{display:flex;align-items:center;gap:9px}
+#chu-thich i{width:20px;height:20px;border-radius:6px;border-width:1.5px;border-style:solid;padding:0;flex:none}
+#so-do{position:relative}
+#so-do svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hang{display:flex;gap:20px;justify-content:center;align-items:stretch;margin-bottom:42px}
+.hang.gop{margin-bottom:62px}
+.o{position:relative;flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border:1.5px solid;border-radius:14px;padding:12px 14px;text-align:center;text-wrap:balance;overflow-wrap:break-word}
+.o b{font-size:17px;line-height:1.3;font-weight:700}
+.o small{font-size:14.5px;line-height:1.4;margin-top:3px}
+.o a{color:inherit;text-underline-offset:3px}
+.mot .o{flex:0 1 72%}.mot .nguoi,.mot .nguon{flex-basis:62%}
+.claude{background:#e1f5ee;border-color:#0f6e56}.claude b{color:#085041}.claude small{color:#0f6e56}
+.nguoi{background:#faeeda;border-color:#854f0b;border-radius:40px;padding-inline:20px}.nguoi b{color:#633806}.nguoi small{color:#854f0b}
+.luu{background:#eeedfe;border-color:#534ab7}.luu b{color:#3c3489}.luu small{color:#534ab7}
+.nguon{background:#f0f0ef;border-color:#5f5e5a}.nguon small{color:#5c5b57}
+.nhan{border-color:transparent;flex:0 1 110px;padding:4px}.nhan b{font-size:14.5px;font-weight:400;background:#fff}
+#lich{border:1.5px solid #5f5e5a;border-radius:14px;background:#f0f0ef;padding:14px 16px;text-align:center;margin-top:-14px}
+#lich p+p{font-size:14.5px;margin-top:3px}#lich p:first-child{color:#3b3b3a}
+#lich:empty{display:none}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+@media(max-width:560px){.hang{gap:10px}.o{padding:10px 8px}.o b{font-size:15px}.o small{font-size:13.5px}.nguoi{border-radius:30px;padding-inline:14px}.mot .o,.mot .nguoi,.mot .nguon{flex-basis:88%}}
+</style></head><body><main>
+<h1 id="ten"></h1><p id="ngay"></p>
+<div id="chu-thich"></div>
+<div id="so-do"></div>
+<div id="lich"></div>
+<h2>Lịch sử cập nhật</h2><ul id="lich-su"></ul>
+</main>
+<!-- CHỈ SỬA KHỐI DỮ LIỆU NÀY khi quy trình thay đổi. loai: nguon | claude | nguoi | luu | nhan -->
+<script type="application/json" id="du-lieu">
+{
+ "ten": "Quy trình TÊN ĐẦY ĐỦ",
+ "chuThich": {"claude": "Em làm", "nguoi": "Chị làm", "luu": "Nơi lưu"},
+ "hang": [
+  [{"loai":"nguon","ten":"Nguồn đầu vào","phu":"Lấy từ đâu"}],
+  [{"loai":"claude","ten":"1. Soát dữ liệu","phu":"Mấy giờ, soát gì"}],
+  [{"loai":"nguoi","ten":"Chị duyệt","phu":"Chị chưa duyệt thì em chưa làm"}],
+  [{"loai":"claude","ten":"2a. Việc thứ nhất","phu":"Làm ở đâu"},
+   {"loai":"claude","ten":"2b. Việc thứ hai","phu":"Làm ở đâu"}],
+  [{"loai":"luu","ten":"Google Sheet","phu":"Lưu gì","link":"https://docs.google.com/"},
+   {"loai":"luu","ten":"Google Drive","phu":"Lưu gì"}]
+ ],
+ "lich": ["Khi nào em chạy (giờ Việt Nam)", "Không có gì mới thì em làm gì"],
+ "lichSu": [["1/1/2027", "Bản đầu tiên."]]
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('du-lieu').textContent),$=i=>document.getElementById(i);
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e};
+$('ten').textContent=D.ten;$('ngay').textContent='Cập nhật '+D.lichSu[0][0];
+for(const k in D.chuThich){const s=el('span'),i=el('i',k);s.append(i,D.chuThich[k]);$('chu-thich').append(s)}
+const sd=$('so-do'),hang=D.hang.map((h,n)=>{
+  const r=el('div','hang'+(h.length==1?' mot':'')+(h.length>1&&D.hang[n+1]?.length>1&&!thang(n)?' gop':''));
+  h.forEach(o=>{const b=el('div','o '+o.loai),t=el('b');
+    if(/^https:/.test(o.link||'')){const a=el('a','',o.ten);a.href=o.link;t.append(a)}else t.textContent=o.ten;
+    b.append(t);if(o.phu)b.append(el('small','',o.phu));r.append(b)});
+  sd.append(r);return r});
+// Hàng có "thang": true ở ô đầu: nối thẳng từng cột với hàng dưới
+function thang(n){return D.hang[n][0].thang&&D.hang[n].length==D.hang[n+1]?.length}
+D.lich.forEach(x=>$('lich').append(el('p','',x)));
+D.lichSu.forEach(([d,x])=>$('lich-su').append(el('li','',d+': '+x)));
+const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');sd.append(svg);
+const ve=()=>{
+  svg.replaceChildren();const g=sd.getBoundingClientRect();
+  const net=(d)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#888780');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linejoin','round');svg.append(p)};
+  const ten=(x,y)=>net(`M${x-5} ${y-9}L${x} ${y-1}L${x+5} ${y-9}`);
+  const o=hang.map(r=>[...r.children].map(b=>{const q=b.getBoundingClientRect();return{x:Math.round(q.left+q.width/2-g.left),t:q.top-g.top,b:q.bottom-g.top,nhan:b.classList.contains('nhan')}}));
+  for(let n=0;n<o.length-1;n++){const A=o[n],B=o[n+1];
+    const toi=(b,y)=>{net(`M${b.x} ${y}V${b.t-1}`);if(!b.nhan)ten(b.x,b.t-1)};
+    if(thang(n)||(A.length==1&&B.length==1)){A.forEach((a,i)=>{net(`M${a.x} ${a.b}V${B[i].t-1}`);if(!B[i].nhan)ten(B[i].x,B[i].t-1)});continue}
+    const day=Math.max(...A.map(a=>a.b)),y1=day+16,gop=A.length>1&&B.length>1,y2=gop?y1+18:y1,giua=Math.round(g.width/2);
+    const ngang=(L,y)=>{const x=[...L.map(l=>l.x),giua];net(`M${Math.min(...x)} ${y}H${Math.max(...x)}`)};
+    A.forEach(a=>net(`M${a.x} ${a.b}V${y1}`));ngang(A,y1);
+    if(gop)net(`M${giua} ${y1}V${y2}`);
+    ngang(B,y2);B.forEach(b=>toi(b,y2));
+  }};
+const ro=new ResizeObserver(ve);ro.observe(sd);document.fonts?.ready.then(ve);
+}
+</script></body></html>
