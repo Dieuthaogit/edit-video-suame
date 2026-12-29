@@ -1,0 +1,34 @@
+---
+name: chep-loi-live
+description: Chép lời một buổi livestream sữa mẹ thành lời thoại có mốc giờ từng từ. Dùng khi cần lời thoại để cắt clip, khi chị nói "chép lời", "lấy transcript", "nghe video này", hoặc khi có video live mới mà chưa có tệp lời thoại. Chỉ chép lời, không chọn đoạn, không dựng.
+---
+
+# Chép lời livestream
+
+**Vào:** một tệp video trên đĩa. **Ra:** `<tên buổi>.json`, mỗi câu có giờ bắt đầu, giờ kết thúc và mốc từng từ.
+
+Lời thoại Google Drive tạo sẵn đủ để đọc lướt chọn chủ đề, nhưng không có mốc giờ nên không cắt được. Vì vậy vẫn phải chép lại.
+
+## Các bước
+
+1. **Lấy video về.** Video live nặng 400 MB đến 1,3 GB, bộ nối Google Drive không tải được. Lấy qua thư mục dự án trên máy của chị (tối đa 400 MB mỗi tệp). Nếu tệp lớn hơn, nhờ chị tách trước.
+2. **Chuẩn bị mô hình** (một lần cho mỗi máy, khoảng 1,6 GB):
+   ```bash
+   pip install faster-whisper torch transformers
+   python scripts/chuyen_mo_hinh.py --thu-muc mo-hinh
+   ```
+   Bản đã chuyển sang int8 nhanh gấp nhiều lần Whisper gốc trên máy không có card đồ họa.
+3. **Chép lời:**
+   ```bash
+   python scripts/chep_loi.py buoi.mp4 --mo-hinh mo-hinh/ct2 --ra buoi.json --goi-y "ọc trớ, khớp ngậm, tắc tia"
+   ```
+   `--goi-y` là các từ chuyên môn dự kiến có trong buổi. Thêm `--tu 390 --den 465` để chép kỹ lại riêng một đoạn sắp cắt.
+4. **Soát từ hay sai.** Máy thường nghe nhầm: ọc trớ, sơ sinh, ti mẹ, bú mẹ (thành "bố mẹ"), giấc ngủ REM, melatonin, oxytocin. Máy cũng hay tự thêm câu chào như "hẹn gặp lại các bạn trong những video tiếp theo" ở chỗ im lặng; script đã bỏ phần lớn, thấy sót thì xóa. Chỗ nghe không chắc thì ghi lại cho chị nghe, không tự đoán.
+
+## Riêng tư
+
+Lời thoại có tên và chuyện riêng của các mẹ tham dự. Chỉ để trong thư mục dự án, không đưa lên GitHub, không chép vào skill hay mô tả bài.
+
+## Xong khi
+
+Giờ kết thúc của câu cuối gần bằng độ dài video, và không có khoảng trống trên 30 giây mà không giải thích được (chị nghỉ, mở mic cho các mẹ).

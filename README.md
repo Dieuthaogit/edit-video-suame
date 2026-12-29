@@ -1,1 +1,14 @@
 # edit-video-suame
+
+Quy trình biến livestream tư vấn sữa mẹ thành clip TikTok khoảng 1 phút, chia thành 6 skill cho Claude, mỗi skill một việc.
+
+| Thứ tự | Skill | Việc |
+|---|---|---|
+| 1 | [`chep-loi-live`](.claude/skills/chep-loi-live/SKILL.md) | Video live thành lời thoại có mốc giờ |
+| 2 | [`chon-doan-clip`](.claude/skills/chon-doan-clip/SKILL.md) | Lời thoại thành danh sách đoạn đáng cắt, đã lọc riêng tư và y khoa |
+| 3 | [`viet-mo-ta-tiktok`](.claude/skills/viet-mo-ta-tiktok/SKILL.md) | Tiêu đề 2 dòng và mô tả bài |
+| 4 | [`dung-clip-tiktok`](.claude/skills/dung-clip-tiktok/SKILL.md) | Dựng mp4 dọc, phụ đề, nền hồng |
+| 5 | [`dang-clip-tiktok`](.claude/skills/dang-clip-tiktok/SKILL.md) | Đăng clip đã được duyệt |
+| 6 | [`xem-hieu-qua-tiktok`](.claude/skills/xem-hieu-qua-tiktok/SKILL.md) | 3 ngày một lần: top 3 và bài học |
+
+Repo này công khai: không đưa video gốc, lời thoại, tên hay chuyện của các mẹ lên đây.
