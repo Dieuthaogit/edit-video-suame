@@ -1,0 +1,47 @@
+---
+name: dung-clip-tiktok
+description: Dựng clip dọc 1080x1920 cho TikTok từ video live và danh sách đoạn cắt, có phụ đề tô xanh từng từ, tiêu đề 2 dòng và nền hồng của kênh. Dùng khi đã chọn được đoạn và cần ra tệp mp4, hoặc khi chị muốn sửa chữ, đổi đoạn, đổi màu của một clip đã dựng. Không chọn đoạn, không đăng.
+---
+
+# Dựng clip TikTok
+
+**Vào:** video gốc quay dọc, lời thoại có mốc giờ (`chep-loi-live`), đoạn cắt đã chọn (`chon-doan-clip`), tiêu đề (`viet-mo-ta-tiktok`). **Ra:** một mp4 chờ chị duyệt.
+
+## Các bước
+
+1. **Chốt điểm cắt.** Mốc giờ của máy hay lệch vài phần mười giây, nên đặt điểm cắt vào khoảng lặng (`ffmpeg -af silencedetect=-35dB:0.2`). Bỏ từ đệm và câu lặp, giữ khoảng ba phần tư đoạn thô. Câu đầu tiên phải vào thẳng vấn đề.
+2. **Sửa chữ.** Phụ đề ghi đúng lời nói sau khi sửa từ máy nghe sai. Dấu phẩy là chỗ ngắt cụm phụ đề.
+3. **Viết tệp cấu hình** `clip.json`:
+   ```json
+   {
+     "dong1": "Bé hay ọc trớ sau bú",
+     "dong2": "khi nào thì hết?",
+     "doan": [[12.40, 18.92, "câu thứ nhất, đã sửa chữ"], [20.10, 27.55, "câu thứ hai"]],
+     "the_cuoi": {"tieu_de": "Khi nào cần đưa bé đi khám?", "y": ["Dấu hiệu 1", "Dấu hiệu 2"]}
+   }
+   ```
+   `the_cuoi` không bắt buộc: chỉ thêm khi clip nói về triệu chứng hoặc bệnh, các ý phải có nguồn y khoa. Video người làm trên kênh không có thẻ này.
+4. **Dựng** (cần ffmpeg):
+   ```bash
+   pip install pillow fonttools
+   python scripts/dung_clip.py clip.json --video buoi.mp4 --loi buoi.json --font thu-muc-font --ra clip.mp4
+   ```
+   Thư mục font chứa `ClipSans.ttf` và `ClipSansIt.ttf` (Montserrat đậm và đậm nghiêng, đặt lại tên). Chị chưa cho biết tên font gốc của kênh; có rồi thì thay 2 tệp này.
+5. **Tự kiểm tra** trước khi gửi: xem 4 khung hình (đầu, giữa, chỗ nối, cuối) xem chữ có tràn không, phụ đề có che miệng không (che thì tăng `--nang`, mất đỉnh đầu thì giảm); chép lời lại clip và so với phụ đề; độ dài 40 đến 70 giây; dưới 25 MB.
+
+## Kiểu của kênh
+
+Đo từ video người làm trên kênh, khung 1080x1920:
+
+| Phần | Kiểu |
+|---|---|
+| Phụ đề | 2 đến 3 từ, trắng viền đen, từ đang nói xanh, tâm ở y ≈ 1130 |
+| Dòng 1 | xanh #1E90DB viền trắng, viết như câu thường, tâm y ≈ 1440 |
+| Dòng 2 | trắng, nghiêng, nhỏ hơn dòng 1, tâm y ≈ 1540 |
+| Nền hồng | trong suốt ở y ≈ 1230, đậm hẳn từ y ≈ 1500, màu #E561AC (vài video tháng 9 dùng #F57BC8) |
+
+Đổi màu nền bằng `--hong F57BC8`. `--kieu mau-1` dựng theo mẫu của clip thử đầu tiên (chữ hoa, tiêu đề cao hơn) khi cần sửa lại clip cũ.
+
+**Nhạc nền:** phần lớn video của kênh có nhạc "Mindful force" chọn trong TikTok. Skill không ghép nhạc vào tệp vì vấn đề bản quyền; muốn có nhạc thì chị chọn trong TikTok khi đăng.
+
+Gửi chị clip kèm các chỗ nghe chưa chắc. Chưa đăng gì.
