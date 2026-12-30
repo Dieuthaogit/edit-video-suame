@@ -31,7 +31,7 @@ Làm lần lượt. Bước nào không đọc được dữ liệu thì ghi lý
 4. **Chọn đoạn** (`chon-doan-clip`). Ưu tiên buổi đã có lời thoại kèm mốc giờ, vì dựng được ngay. Bỏ đoạn đã cắt thành clip, đã đăng hoặc đã hẹn. Đề xuất tối đa 3 đoạn, kèm mốc giờ. Áp đủ phần lọc riêng tư và y khoa.
 5. **Viết tiêu đề và mô tả** (`viet-mo-ta-tiktok`) cho từng đoạn đề xuất.
 6. **Kiểm tra khả năng dựng** (`dung-clip-tiktok`). Cộng thời lượng các khoảng định giữ để ước lượng độ dài, nêu câu cần bỏ và thẻ cuối nếu nói về bệnh. Không dựng.
-7. **Soát lịch đăng** (`dang-clip-tiktok`). Với từng clip đã hẹn: chị đã duyệt chưa, đã đăng chưa, tệp có tồn tại không (không liệt kê được thư mục thì nhờ người gọi kiểm tra), mô tả có đúng khuôn kênh không. Đề xuất ngày giờ trống kế tiếp cho đoạn mới (mỗi ngày 1 video, 19:30 giờ Việt Nam). Đối chiếu nội dung clip với phần lọc y khoa của skill chọn đoạn, vì clip dựng trước khi có quy tắc này. Mục nào không tự kiểm tra được thì nói là chưa kiểm tra.
+7. **Soát lịch đăng** (`dang-clip-tiktok`). Với từng clip đã hẹn: chị đã duyệt chưa, đã đăng chưa, tệp có tồn tại không (không liệt kê được thư mục thì nhờ người gọi kiểm tra), mô tả có đúng khuôn kênh không. Đề xuất ngày giờ trống kế tiếp cho đoạn mới (mỗi ngày 1 video, 10:00 sáng giờ Việt Nam; bộ nhớ dự án ghi giờ khác thì theo bộ nhớ). Đối chiếu nội dung clip với phần lọc y khoa của skill chọn đoạn, vì clip dựng trước khi có quy tắc này. Mục nào không tự kiểm tra được thì nói là chưa kiểm tra.
 
 ## Báo cáo
 
