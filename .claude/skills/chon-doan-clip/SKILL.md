@@ -36,4 +36,4 @@ Mỗi đoạn cần:
 | Hạng | Tiêu đề tạm (dạng câu hỏi) | Từ - đến | Giây sau khi lược | Cờ | Câu cần bỏ |
 |---|---|---|---|---|---|
 
-Kèm cho mỗi đoạn một câu vì sao mẹ sẽ dừng lại xem, và 2 đến 3 ý trong lời nói vẽ được thành ảnh động, vì clip nào cũng cần. Đoạn hay mà khó vẽ vẫn đề xuất, chỉ ghi chú. Không trích tên các mẹ trong bảng.
+Kèm cho mỗi đoạn một câu vì sao mẹ sẽ dừng lại xem, 2 đến 3 ý trong lời nói vẽ được thành ảnh động, và 2 đến 3 cụm từ đáng nhấn mạnh, vì clip nào cũng cần. Đoạn hay mà khó vẽ vẫn đề xuất, chỉ ghi chú. Không trích tên các mẹ trong bảng.
