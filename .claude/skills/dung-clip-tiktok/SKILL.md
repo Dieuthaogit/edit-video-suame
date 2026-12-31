@@ -1,6 +1,6 @@
 ---
 name: dung-clip-tiktok
-description: Dựng clip dọc 1080x1920 cho TikTok từ video live và danh sách đoạn cắt, có phụ đề tô xanh từng từ, tiêu đề 2 dòng và nền hồng của kênh. Dùng khi đã chọn được đoạn và cần ra tệp mp4, hoặc khi chị muốn sửa chữ, đổi đoạn, đổi màu của một clip đã dựng. Không chọn đoạn, không đăng.
+description: Dựng clip dọc 1080x1920 cho TikTok từ video live và danh sách đoạn cắt, có phụ đề tô xanh từng từ, tiêu đề 2 dòng, nền hồng của kênh và ảnh động minh họa. Dùng khi đã chọn được đoạn và cần ra tệp mp4, hoặc khi chị muốn sửa chữ, đổi đoạn, đổi màu của một clip đã dựng. Không chọn đoạn, không đăng.
 ---
 
 # Dựng clip TikTok
@@ -17,17 +17,18 @@ description: Dựng clip dọc 1080x1920 cho TikTok từ video live và danh sá
      "dong1": "Bé hay ọc trớ sau bú",
      "dong2": "khi nào thì hết?",
      "doan": [[12.40, 18.92, "câu thứ nhất, đã sửa chữ"], [20.10, 27.55, "câu thứ hai"]],
-     "the_cuoi": {"tieu_de": "Khi nào cần đưa bé đi khám?", "y": ["Dấu hiệu 1", "Dấu hiệu 2"]}
+     "the_cuoi": {"tieu_de": "Khi nào cần đưa bé đi khám?", "y": ["Dấu hiệu 1", "Dấu hiệu 2"], "giay": 6}
    }
    ```
-   `the_cuoi` không bắt buộc: chỉ thêm khi clip nói về triệu chứng hoặc bệnh, các ý phải có nguồn y khoa. Video người làm trên kênh không có thẻ này.
-4. **Dựng** (cần ffmpeg):
+   `giay` là số giây thẻ cuối đứng lại, bỏ trống là 5. `the_cuoi` không bắt buộc: chỉ thêm khi clip nói về triệu chứng hoặc bệnh, các ý phải có nguồn y khoa. Video người làm trên kênh không có thẻ này.
+4. **Vẽ ảnh động** bằng skill `ve-anh-dong`, ra một thư mục ảnh. Chị yêu cầu clip nào cũng có, nên bản gửi chị duyệt phải là bản đã ghép ảnh động.
+5. **Dựng** (cần ffmpeg):
    ```bash
    pip install pillow fonttools
-   python scripts/dung_clip.py clip.json --video buoi.mp4 --loi buoi.json --font thu-muc-font --ra clip.mp4
+   python scripts/dung_clip.py clip.json --video buoi.mp4 --loi buoi.json --font thu-muc-font --canh thu-muc-anh --ra clip-dong.mp4
    ```
    Thư mục font chứa `ClipSans.ttf` và `ClipSansIt.ttf` (Montserrat đậm và đậm nghiêng, đặt lại tên). Chị chưa cho biết tên font gốc của kênh; có rồi thì thay 2 tệp này.
-5. **Tự kiểm tra** trước khi gửi: xem 4 khung hình (đầu, giữa, chỗ nối, cuối) xem chữ có tràn không, phụ đề có che miệng không (che thì tăng `--nang`, mất đỉnh đầu thì giảm); chép lời lại clip và so với phụ đề; độ dài 40 đến 70 giây; dưới 25 MB.
+6. **Tự kiểm tra** trước khi gửi: xem khung hình ở giây đầu (phải là mặt người nói), giữa mỗi cảnh động, chỗ nối và cuối, xem chữ có tràn không, phụ đề có che miệng không (che thì tăng `--nang`, mất đỉnh đầu thì giảm); chép lời lại clip và so với phụ đề; độ dài 40 đến 70 giây; dưới 25 MB.
 
 ## Kiểu chữ
 
@@ -44,4 +45,4 @@ Script tự đổi sang chữ hoa, nên trong `clip.json` cứ viết như câu 
 
 **Nhạc nền:** phần lớn video của kênh có nhạc "Mindful force" chọn trong TikTok. Skill không ghép nhạc vào tệp vì vấn đề bản quyền; muốn có nhạc thì chị chọn trong TikTok khi đăng.
 
-Gửi chị clip kèm các chỗ nghe chưa chắc. Chưa đăng gì.
+Gửi chị clip ngay trong luồng (không lưu vào máy chị), kèm chỗ nghe chưa chắc và các nhãn trên hình là chữ thêm. Gọi clip theo số ("clip 8"), không dùng mã. Chưa đăng gì.

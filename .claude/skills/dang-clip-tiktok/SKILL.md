@@ -10,11 +10,18 @@ Bài đăng lên là công khai ngay và không rút lại trọn vẹn được
 ## Kiểm tra trước khi đăng
 
 1. **Chị đã duyệt đúng clip này và đúng mô tả này.** Lời duyệt phải là tin nhắn của chị. Duyệt clip A không phải là duyệt clip B; sửa clip sau khi duyệt thì hỏi lại.
-2. **Chưa đăng lần nào.** Xem `get_action_history` của Windsor (connector `tiktok_organic`) và số liệu bài mới nhất. Trùng mô tả hoặc trùng clip thì dừng.
+2. **Chưa đăng lần nào.** Xem `get_action_history` của Windsor (connector `tiktok_organic`) và số liệu bài mới nhất. Trùng mô tả hoặc trùng clip thì dừng, trừ khi chính chị bảo đăng lại bản mới.
 3. **Tệp đúng chuẩn:** `ffprobe` cho ra 1080x1920, h264 + aac, 3 đến 600 giây, dưới 25 MB để tải nhanh.
-4. **Mô tả** đúng khuôn trong skill `viet-mo-ta-tiktok`.
+4. **Đúng bản có ảnh động** (đuôi `-dong`) mà chị đã xem. Clip chưa có ảnh động thì quay lại skill `ve-anh-dong`, gửi chị duyệt lại.
+5. **Mô tả** đúng khuôn trong skill `viet-mo-ta-tiktok`.
 
 Thiếu một mục thì không đăng, báo chị mục đó.
+
+## Giờ đăng
+
+Mỗi ngày 1 clip, 10:00 sáng giờ Việt Nam (03:00 UTC). Bộ nhớ dự án ghi giờ khác thì theo bộ nhớ. Chị duyệt clip nào thì hẹn clip đó vào ngày trống kế tiếp, bằng lịch hẹn của Claude, rồi báo chị ngày giờ. Trong lời hẹn ghi rõ tệp, mô tả và tin duyệt của chị, vì lúc lịch chạy có thể không còn ngữ cảnh.
+
+Lịch chạy trễ nhưng vẫn trong ngày thì kiểm tra trùng rồi đăng luôn, chị đã dặn cứ tự đăng như lịch. Trễ sang ngày khác thì hỏi chị, để không có 2 clip một ngày.
 
 ## Đăng qua Windsor
 
@@ -33,4 +40,4 @@ Gửi chị tệp clip, mô tả để dán, và ngày giờ. Chị hẹn giờ 
 
 ## Sau khi đăng
 
-Windsor không trả link bài. Vài phút sau đọc lại số liệu để thấy bài mới, rồi báo chị: đã đăng clip nào, lúc mấy giờ (giờ Việt Nam). Không đưa video gốc hay lời thoại lên repo.
+Windsor không trả link bài, và số liệu có thể chậm nên chưa thấy bài ngay. Báo chị theo đúng những gì đã thấy ("Windsor báo thành công") và nhờ chị mở TikTok xem bài đã hiện chưa: đã đăng clip nào, lúc mấy giờ (giờ Việt Nam). Windsor không xóa được bài, nên khi đăng lại bản mới thì nhờ chị tự xóa bản cũ. Không đưa video gốc hay lời thoại lên repo.

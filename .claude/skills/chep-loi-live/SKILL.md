@@ -11,7 +11,12 @@ Lời thoại Google Drive tạo sẵn đủ để đọc lướt chọn chủ �
 
 ## Các bước
 
-1. **Lấy video về.** Video live nặng 400 MB đến 1,3 GB, bộ nối Google Drive không tải được. Lấy qua thư mục dự án trên máy của chị (tối đa 400 MB mỗi tệp). Nếu tệp lớn hơn, nhờ chị tách trước.
+1. **Lấy video về.** Video live nặng 400 MB đến 1,3 GB nên bộ nối Google Drive không tải được. Dùng bộ nối để tìm mã tệp, rồi tải thẳng:
+   ```bash
+   mkdir -p /tmp/live && curl -fL --retry 3 -C - -o /tmp/live/buoi.mp4 "https://drive.usercontent.google.com/download?id=MA_TEP&export=download&confirm=t"
+   ffprobe -v error -show_entries format=duration,size /tmp/live/buoi.mp4
+   ```
+   `ffprobe` báo lỗi thì thường là đã tải nhầm trang báo lỗi của Google: tệp chưa chia sẻ dạng "ai có link", hoặc hết lượt tải trong ngày. Khi đó báo chị, đừng tự đổi quyền chia sẻ. Để video ở `/tmp`, dùng xong thì xóa. Không cần nhờ chị lưu về máy hay tách tệp.
 2. **Chuẩn bị mô hình** (một lần cho mỗi máy, khoảng 1,6 GB):
    ```bash
    pip install faster-whisper torch transformers

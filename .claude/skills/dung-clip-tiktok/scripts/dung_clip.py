@@ -14,6 +14,7 @@ ap.add_argument("cau_hinh"); ap.add_argument("--video", required=True); ap.add_a
 ap.add_argument("--font", required=True); ap.add_argument("--ra", required=True)
 ap.add_argument("--kieu", choices=KIEU, default="mau-1"); ap.add_argument("--hong", default="E561AC")
 ap.add_argument("--nang", type=int, help="px day hinh len; tang khi phu de che mieng, giam khi mat dau")
+ap.add_argument("--canh", help="thu muc anh dong do ve_canh.js cua skill ve-anh-dong tao ra")
 a = ap.parse_args()
 K = json.load(open(a.cau_hinh, encoding="utf-8")); S = KIEU[a.kieu]
 hong = tuple(int(a.hong[i:i + 2], 16) for i in (0, 2, 4))
@@ -86,7 +87,11 @@ for s, e, chu in doan:
                 r"{\c&HDB901E&\3c&HFFFFFF&}" + z[0] + r"{\c&HFFFFFF&\3c&H000000&}" if j == k else z[0] for j, z in enumerate(gr))))
     T += e - s
 dong = [(x, min(y, dong[i + 1][0]) if i + 1 < len(dong) else y, t) for i, (x, y, t) in enumerate(dong)]
-CUOI = 5.0 if K.get("the_cuoi") else 0.0
+CUOI = float(K["the_cuoi"].get("giay", 5)) if K.get("the_cuoi") else 0.0
+CANH = []
+if a.canh:
+    CANH = json.load(open(os.path.join(a.canh, "canh.json")))
+    if any(y > T + .02 for _, y in CANH): raise SystemExit("Canh dong dai qua phan noi: ve lai canh theo dung clip.json nay")
 d1, d2 = thoat(K["dong1"]), thoat(K["dong2"])
 if S["hoa"]: d1, d2 = d1.upper(), d2.upper()
 co1 = co_vua(d1, "ClipSans", S["c1"])
@@ -136,10 +141,15 @@ with tempfile.TemporaryDirectory() as tam:
     if CUOI:
         f.append(f"color=c=0x{a.hong}:s=1080x1920:r={FPS}:d={CUOI},format=yuv420p,setsar=1[v{n}];anullsrc=r=48000:cl=stereo:d={CUOI}[a{n}]"); m += 1
     f.append("".join(f"[v{i}][a{i}]" for i in range(m)) + f"concat=n={m}:v=1:a=1[v][a]")
-    f.append(f"[v][{n}:v]overlay=0:0:enable='lt(t,{T:.3f})',ass=c.ass:fontsdir=.[vo];[a]highpass=f=80,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[ao]")
+    truoc = "[v]"
+    for i, (x, _) in enumerate(CANH):  # canh dong nam duoi nen hong, phu de va tieu de
+        f.append(f"[{n + 1 + i}:v]setpts=PTS+{round(x * FPS) / FPS}/TB[h{i}];{truoc}[h{i}]overlay=0:0:eof_action=pass[p{i}]"); truoc = f"[p{i}]"
+    f.append(f"{truoc}[{n}:v]overlay=0:0:enable='lt(t,{T:.3f})',ass=c.ass:fontsdir=.[vo];[a]highpass=f=80,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[ao]")
     lenh = ["ffmpeg", "-v", "error", "-y"]
     for s, e, _ in doan: lenh += ["-ss", str(s), "-t", f"{e - s + .2:.3f}", "-i", os.path.abspath(a.video)]
-    lenh += ["-i", "g.png", "-filter_complex", ";".join(f), "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-preset", "medium",
+    lenh += ["-i", "g.png"]
+    for i in range(len(CANH)): lenh += ["-framerate", str(FPS), "-i", os.path.join(os.path.abspath(a.canh), f"{i}-%04d.png")]
+    lenh += ["-filter_complex", ";".join(f), "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-preset", "medium",
              "-crf", "21", "-maxrate", "2900k", "-bufsize", "5800k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
              "-movflags", "+faststart", os.path.abspath(a.ra)]
     subprocess.run(lenh, check=True, cwd=tam)
