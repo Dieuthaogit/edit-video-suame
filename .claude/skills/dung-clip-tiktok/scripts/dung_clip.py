@@ -23,6 +23,20 @@ for f in FONT.values():
     if not os.path.exists(f): raise SystemExit("Thieu font: " + f)
 
 doan = [(s, s + round((e - s) * FPS) / FPS, t) for s, e, t in K["doan"]]
+
+
+def tach_nhan(chu):
+    """Cum tu nam giua hai dau * la cum can nhan manh. Tra ve chu sach va so cum cua tung tu (None la tu thuong)."""
+    phan = chu.split("*")
+    if len(phan) % 2 == 0: raise SystemExit("Le dau * trong cau: " + chu)
+    tu_, so = [], []
+    for i, p in enumerate(phan):
+        if i % 2 and not p.strip(): raise SystemExit("Cum nhan manh trong: " + chu)
+        for w in p.split():
+            if tu_ and not sach(w):  # dau cau dung rieng sau dau * thi nhap vao tu truoc
+                tu_[-1] += w; continue
+            tu_.append(w); so.append(i if i % 2 else None)
+    return " ".join(tu_), so
 tu = []
 for p in a.loi:
     for c in json.load(open(p, encoding="utf-8")):
@@ -68,20 +82,30 @@ def gio(x):
 def thoat(x): return x.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-T, dong = 0.0, []
+def co_nhan(chu):  # cum dai thi thu nho, theo dung co chu cua cac clip chi da duyet
+    return min(104, int(104 * 960 / ImageFont.truetype(FONT["ClipSans"], 104).getlength(chu)))
+
+
+T, dong, giay_nhan = 0.0, [], []
 for s, e, chu in doan:
-    cum = [[]]
-    for w, x, y in khop(s, e, thoat(chu)):
-        cum[-1].append((w.strip(","), x - s + T, y - s + T))
-        if w.endswith(","): cum.append([])
+    cum = [[]]; chu, so = tach_nhan(thoat(chu)); tu_khop = khop(s, e, chu)
+    for k, (w, x, y) in enumerate(tu_khop):
+        if k and so[k] != so[k - 1] and cum[-1]: cum.append([])
+        cum[-1].append((w.strip(","), x - s + T, y - s + T, so[k] is not None))
+        if w.endswith(",") and not (so[k] is not None and k + 1 < len(so) and so[k + 1] == so[k]): cum.append([])
     nhom = []
     for p in cum:
+        if p and p[0][3]: nhom.append(p); continue  # cum nhan manh hien tron mot lan
         i = 0
         while i < len(p):
             n = 2 if len(p) - i in (2, 4) else 3
             nhom.append(p[i:i + n]); i += n
     for g, gr in enumerate(nhom):
-        for k, (w, x, y) in enumerate(gr):
+        if gr[0][3]:
+            x = gr[0][1]; het = nhom[g + 1][0][1] if g + 1 < len(nhom) else gr[-1][2] + .1; c = " ".join(z[0] for z in gr).upper()
+            dong.append((x, max(het, x + .3), r"{\rKey\fs%d\fscx55\fscy55\t(0,110,\fscx116\fscy116)\t(110,210,\fscx100\fscy100)}" % co_nhan(c) + c))
+            giay_nhan.append(round(x, 3)); continue
+        for k, (_, x, y, _) in enumerate(gr):
             het = gr[k + 1][1] if k + 1 < len(gr) else nhom[g + 1][0][1] if g + 1 < len(nhom) else y + .1
             dong.append((x, max(het, x + .05), " ".join(
                 r"{\c&HDB901E&\3c&HFFFFFF&}" + z[0] + r"{\c&HFFFFFF&\3c&H000000&}" if j == k else z[0] for j, z in enumerate(gr))))
@@ -114,6 +138,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: Cap,ClipSans,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,6,0,2,60,60,745,1
+Style: Key,ClipSans,104,&H0037E6FF,&H00FFFFFF,&H00401A3A,&H00000000,0,0,0,0,100,100,0,0,1,9,0,2,40,40,735,1
 Style: T1,ClipSans,92,&H00DB901E,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,7,0,5,40,40,0,1
 Style: T2,ClipSansIt,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,VIEN,5,40,40,0,1
 Style: E,ClipSans,54,&H00FFFFFF,&H00FFFFFF,&H00602040,&H00000000,0,0,0,0,100,100,0,0,1,2,0,5,40,40,0,1
@@ -153,4 +178,6 @@ with tempfile.TemporaryDirectory() as tam:
              "-crf", "21", "-maxrate", "2900k", "-bufsize", "5800k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
              "-movflags", "+faststart", os.path.abspath(a.ra)]
     subprocess.run(lenh, check=True, cwd=tam)
+moc = dict(noi=T, tong=T + CUOI, nhan=giay_nhan, canh=CANH, dong_the=len(K["the_cuoi"]["y"][:4]) if CUOI else 0)
+json.dump(moc, open(os.path.splitext(a.ra)[0] + ".moc.json", "w"))  # skill them-am-thanh doc tep nay
 print(f"{a.ra}: {T + CUOI:.1f} giay, {os.path.getsize(a.ra) / 1e6:.1f} MB")

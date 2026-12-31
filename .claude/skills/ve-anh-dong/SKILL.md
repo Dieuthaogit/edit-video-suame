@@ -37,6 +37,6 @@ Chị yêu cầu từ 31/12/2026: clip nào cũng có ảnh động, theo kiểu
    ```
    Mở từng ảnh xem: chữ có dính nhau hay tràn không, hình có che nhau không.
 3. **Vẽ thật:** bỏ `--xem`. Script tính giờ theo `clip.json`, báo lỗi khi cảnh chồng nhau hoặc dài quá phần nói, và nhắc khi cảnh chiếm hơn 60%.
-4. **Giao cho `dung-clip-tiktok`** ghép bằng `--canh anh`. Đổi đoạn cắt trong `clip.json` thì phải vẽ lại, vì mốc giờ đã dịch.
+4. **Giao cho `dung-clip-tiktok`** ghép bằng `--canh anh`. Ghi lại giây mỗi nhãn, mỗi hình bật ra, vì skill `them-am-thanh` đặt tiếng theo các mốc đó. Đổi đoạn cắt trong `clip.json` thì phải vẽ lại, vì mốc giờ đã dịch.
 
 Hình mới vẽ mà dùng lại được thì chép thêm vào `scripts/hinh.js`. Tệp cảnh của từng clip để ở `/mnt/project-files/clip-thu/ma-dung/hinh-dong/`, không đưa lên repo.
