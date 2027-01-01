@@ -10,7 +10,8 @@ ap.add_argument("--goi-y", default=""); ap.add_argument("--tu", type=float, defa
 ap.add_argument("--luong", type=int, default=4)
 a = ap.parse_args()
 SR = 16000
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", a.video, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", a.video, "-af", "aresample=async=1:first_pts=0",  # tieng vao tre hon hinh thi chen im lang, de moc gio khop video
+                      "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
                      check=True, capture_output=True).stdout
 am = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 den = min(a.den or len(am) / SR, len(am) / SR)
