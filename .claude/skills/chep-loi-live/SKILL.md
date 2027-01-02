@@ -7,7 +7,7 @@ description: Chép lời một buổi livestream sữa mẹ thành lời thoại
 
 **Vào:** một tệp video trên đĩa. **Ra:** `<tên buổi>.json`, mỗi câu có giờ bắt đầu, giờ kết thúc và mốc từng từ.
 
-Lời thoại Google Drive tạo sẵn đủ để đọc lướt chọn chủ đề, nhưng không có mốc giờ nên không cắt được. Vì vậy vẫn phải chép lại.
+Lời thoại Google Drive tạo sẵn không có mốc giờ và hay thiếu, nên không đủ để cắt hay để kết luận buổi đó được mấy clip. Buổi nào định cắt cũng phải chép lại cả buổi.
 
 ## Các bước
 
@@ -27,9 +27,10 @@ Lời thoại Google Drive tạo sẵn đủ để đọc lướt chọn chủ �
    ```bash
    python scripts/chep_loi.py buoi.mp4 --mo-hinh mo-hinh/ct2 --ra buoi.json --goi-y "ọc trớ, khớp ngậm, tắc tia"
    ```
+   Buổi dài trên 30 phút thì chạy từng nửa bằng `--tu` và `--den` (máy 4 nhân chép 32 phút hết khoảng 9 phút), rồi ghép lại theo mốc giờ.
    `--goi-y` là các từ chuyên môn dự kiến có trong buổi. Thêm `--tu 390 --den 465` để chép kỹ lại riêng một đoạn sắp cắt.
 4. **Soát từ hay sai.** Máy thường nghe nhầm: ọc trớ, sơ sinh, ti mẹ, bú mẹ (thành "bố mẹ"), giấc ngủ REM, melatonin, oxytocin. Máy cũng hay tự thêm câu chào như "hẹn gặp lại các bạn trong những video tiếp theo" ở chỗ im lặng; script đã bỏ phần lớn, thấy sót thì xóa. Chỗ nghe không chắc thì ghi lại cho chị nghe, không tự đoán.
-5. **Cất lời thoại.** Script ghi thêm bản chữ gọn `buoi.txt`. Chép tệp này vào `/mnt/project-files/loi-thoai/` và thêm một dòng vào `muc-luc.txt` ở đó, để agent `chay-clip-tiktok` tìm được.
+5. **Cất lời thoại.** Script ghi thêm bản chữ gọn `buoi.txt`. Chép tệp này vào `/mnt/project-files/loi-thoai/` cùng bản `.json`, và thêm một dòng vào `muc-luc.txt` ở đó, để agent `chay-clip-tiktok` tìm được.
 
 ## Riêng tư
 
