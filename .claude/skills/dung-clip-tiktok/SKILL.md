@@ -9,7 +9,7 @@ description: Dựng clip dọc 1080x1920 cho TikTok từ video live và danh sá
 
 ## Các bước
 
-1. **Chốt điểm cắt.** Mốc giờ của máy hay lệch vài phần mười giây, nên đặt điểm cắt vào khoảng lặng (`ffmpeg -af silencedetect=-35dB:0.2`). Bỏ từ đệm và câu lặp, giữ khoảng ba phần tư đoạn thô. Câu đầu tiên phải vào thẳng vấn đề.
+1. **Chốt điểm cắt.** Mốc giờ của máy hay lệch vài phần mười giây, nên đặt điểm cắt vào khoảng lặng (`ffmpeg -af silencedetect=-35dB:0.2`). Bỏ từ đệm và câu lặp, giữ khoảng ba phần tư đoạn thô. Câu đầu tiên phải vào thẳng vấn đề: có câu hỏi của mẹ bằng giọng thật thì mở đầu bằng câu đó, để nguyên giọng, trên hình có nhãn "Câu hỏi của mẹ" (2 giây đầu là mặt người nói, sau đó là hình vẽ mẹ bế bé).
 2. **Sửa chữ.** Phụ đề ghi đúng lời nói sau khi sửa từ máy nghe sai. Dấu phẩy là chỗ ngắt cụm phụ đề.
 
    **Chữ nhấn mạnh:** đặt ý quan trọng giữa hai dấu `*`, ví dụ `"nó *gục cái đầu* xuống dưới"`. Cụm đó hiện CHỮ HOA vàng, to và nảy lên. Chọn 8 đến 15 cụm mỗi clip, mỗi cụm 2 đến 4 từ, lấy đúng lời nói: từ khóa, con số, ý chốt. Nhấn nhiều quá thì không còn ý nào nổi. Không nhấn câu dọa hay câu còn cờ "Cần soát".
